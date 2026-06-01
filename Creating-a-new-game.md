@@ -60,15 +60,36 @@ For our example game, we only need to specify the name of Zone 300's own WAD fil
 
 # Episodes
 
-The last bit of information that we need to generate an APWorld is a list of episodes and their containing levels.
+The last bit of information that we need to generate an APWorld is a list of episodes and their containing levels. To do this, we'll need to lay out our episodes and maps in the `episodes` field.  This field is an array containing Episode objects; inside each of those objects is a `maps` field containing an array of Maps objects, that indicates what maps are available and what their level names are, like so:
+```jsonc
+"episodes": [
+  {
+    "maps": [
+      {"lump": "E1M1", "name": "Hangar (E1M1)"},
+      {"lump": "E1M2", "name": "Nuclear Plant (E1M2)"}
+      // ... insert more maps here ...
+    ]
+  }
+  // ... insert more episodes here ...
+]
+```
 
-TODO
+In almost all cases, the level name should also include the lump name in parenthesis at the end of it. This not only helps players figure out which level name corresponds to which map slot, but it is also used for a few things like item name groups.
+
+Some games may not have clean "episodes" that you can break up their levels into, like Doom 2. It is still best to separate levels out into smaller episodes regardless, but there is no one "correct" way to do that. A couple of ideas are:
+* Split up maps based on intermission screens; Maps 01-11, 12-20, 21-30, and then any secret maps. This is how the Doom 2 world in Archipelago handles episodes.
+* Split up maps into 10 level chunks. This mimics how DSDA handles single episode speedruns when no other episode information is provided.
+* Split up maps arbitrarily based on what levels feel best to play from a pistol start.
+
+There is realistically no limit to the number of episodes that you can have, nor to the number of maps that can be in one episode. The built-in default level select is only designed to hold about 16 maps, however.
 
 
 ***
 
 
-# Example World
+# Example Game Json
+
+After filling out all episodes for Zone 300 and adding all of the above fields into a new, empty Json file, this is the result:
 
 ```jsonc
 {
@@ -76,69 +97,62 @@ TODO
   "short_name": "zone300",
   "ap_name": "DOOM II - Zone 300",
   "ap_world_name": "doom2_zone300",
+
   "iwad": "DOOM2.WAD",
-  "required_wads": "zone300.wad",
+  "required_wads": ["zone300.wad"],
 
   "episodes": [
-    // Episode 1
-    {
+    {  // Episode 1
       "maps": [
-        {"lump": "MAP01", "name": "The Spaceport"},
-        {"lump": "MAP02", "name": "Control Facility"},
-        {"lump": "MAP03", "name": "The Alleyway"},
-        {"lump": "MAP04", "name": "Canyon Hub"},
-        {"lump": "MAP05", "name": "Skybase 300"},
-        {"lump": "MAP06", "name": "Whispering Corridor"},
-        {"lump": "MAP07", "name": "Heavyweight"},
-        {"lump": "MAP08", "name": "Waste Disposal Plant"},
-        {"lump": "MAP09", "name": "Nuclear Power Station"},
-        {"lump": "MAP10", "name": "Cargo Bay"}
+        {"lump": "MAP01", "name": "The Spaceport (MAP01)"},
+        {"lump": "MAP02", "name": "Control Facility (MAP02)"},
+        {"lump": "MAP03", "name": "The Alleyway (MAP03)"},
+        {"lump": "MAP04", "name": "Canyon Hub (MAP04)"},
+        {"lump": "MAP05", "name": "Skybase 300 (MAP05)"},
+        {"lump": "MAP06", "name": "Whispering Corridor (MAP06)"},
+        {"lump": "MAP07", "name": "Heavyweight (MAP07)"},
+        {"lump": "MAP08", "name": "Waste Disposal Plant (MAP08)"},
+        {"lump": "MAP09", "name": "Nuclear Power Station (MAP09)"},
+        {"lump": "MAP10", "name": "Cargo Bay (MAP10)"}
       ]
     },
-
-    // Episode 2
-    {
+    {  // Episode 2
       "maps": [
-        {"lump": "MAP11", "name": "Simbattle"},
-        {"lump": "MAP12", "name": "Villa of Pain"},
-        {"lump": "MAP13", "name": "Dark Crypt"},
-        {"lump": "MAP14", "name": "The Circle"},
-        {"lump": "MAP15", "name": "Trouble Town"},
-        {"lump": "MAP16", "name": "Bruiser Fortress"},
-        {"lump": "MAP17", "name": "Constriction"},
-        {"lump": "MAP18", "name": "Zombie Hideout"},
-        {"lump": "MAP19", "name": "The Invasion"},
-        {"lump": "MAP20", "name": "Death Row"}
+        {"lump": "MAP11", "name": "Simbattle (MAP11)"},
+        {"lump": "MAP12", "name": "Villa of Pain (MAP12)"},
+        {"lump": "MAP13", "name": "Dark Crypt (MAP13)"},
+        {"lump": "MAP14", "name": "The Circle (MAP14)"},
+        {"lump": "MAP15", "name": "Trouble Town (MAP15)"},
+        {"lump": "MAP16", "name": "Bruiser Fortress (MAP16)"},
+        {"lump": "MAP17", "name": "Constriction (MAP17)"},
+        {"lump": "MAP18", "name": "Zombie Hideout (MAP18)"},
+        {"lump": "MAP19", "name": "The Invasion (MAP19)"},
+        {"lump": "MAP20", "name": "Death Row (MAP20)"}
       ]
     },
-
-    // Episode 3
-    {
+    {  // Episode 3
       "maps": [
-        {"lump": "MAP21", "name": "Blood Lust"},
-        {"lump": "MAP22", "name": "Firestorm Tomb"},
-        {"lump": "MAP23", "name": "Dungeon of Inferno"},
-        {"lump": "MAP24", "name": "Cavern of the Evil Spirit"},
-        {"lump": "MAP25", "name": "Hellucination"},
-        {"lump": "MAP26", "name": "Valley of Brimstone"},
-        {"lump": "MAP27", "name": "Dissect"},
-        {"lump": "MAP28", "name": "Unholy Demise"},
-        {"lump": "MAP29", "name": "Den of Torture"},
-        {"lump": "MAP30", "name": "Eternal Core"}
+        {"lump": "MAP21", "name": "Blood Lust (MAP21)"},
+        {"lump": "MAP22", "name": "Firestorm Tomb (MAP22)"},
+        {"lump": "MAP23", "name": "Dungeon of Inferno (MAP23)"},
+        {"lump": "MAP24", "name": "Cavern of the Evil Spirit (MAP24)"},
+        {"lump": "MAP25", "name": "Hellucination (MAP25)"},
+        {"lump": "MAP26", "name": "Valley of Brimstone (MAP26)"},
+        {"lump": "MAP27", "name": "Dissect (MAP27)"},
+        {"lump": "MAP28", "name": "Unholy Demise (MAP28)"},
+        {"lump": "MAP29", "name": "Den of Torture (MAP29)"},
+        {"lump": "MAP30", "name": "Eternal Core (MAP30)"}
       ]
     },
-
-    // Episode 4 (Secret Levels)
-    {
-      "name": "Secret Levels",
-      "minor": true,  // Secret levels can't be played on their own
-      "default": false,  // Secret levels aren't enabled by default
+    {  // Episode 4
       "maps": [
-        {"lump": "MAP31", "name": "Creepy"},
-        {"lump": "MAP32", "name": "Condemnation"},
-        {"lump": "MAP33", "name": "Zerstorung"}
+        {"lump": "MAP31", "name": "Creepy (MAP31)"},
+        {"lump": "MAP32", "name": "Condemnation (MAP32)"},
+        {"lump": "MAP33", "name": "Zerstorung (MAP33)"}
       ]
     }
   ]  // End of Episodes
 }
 ```
+
+Though there are more things that can be added to the Json file later, just this is enough for now to start creating logic within ap_gen_tool.
