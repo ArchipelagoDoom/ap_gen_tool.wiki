@@ -128,6 +128,7 @@ Changes the name prefix given to classes inside of the APWorld. The default name
 Example:
 ```jsonc
 "class_name": "Doom1993"
+```
 
 ### `authors`
 
