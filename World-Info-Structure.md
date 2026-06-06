@@ -2,9 +2,9 @@
 
 While `world_info` is technically optional, it is usually a good idea to at _least_ specify a description, and perhaps some World Options as well.
 
-# Overview
+## Overview
 
-## `description`
+### `description`
 
 This is the description of the game, as would be displayed on the "Supported Games" page on archipelago.gg. It is usually a good idea to fill this out with some basic information about the game. At some point, the description might also be displayed in the launcher, though this is currently not the case.
 
@@ -22,9 +22,9 @@ Examples:
 ]
 ```
 
-## `item_pool_ratio`
+### `item_pool_ratio`
 
-This controls how filler items are placed in the world. TODO
+This structure controls how filler items are placed in the world. For each of the five main difficulties, where 1 is "I'm too young to die" and 5 is "Nightmare!" (or their equivalents, if changed), `helpful` is the percentage of the item pool that is filled with helpful items, and `random` is the percentage of the item pool filed with random unweighted helpful or junk items.
 
 Example:
 ```jsonc
@@ -37,7 +37,7 @@ Example:
 },
 ```
 
-## `helpful_item_weight`
+### `helpful_item_weight`
 
 This object contains a weighted list of items, used to determine what "helpful" items should be placed in the seed. An item with a higher weight is more likely to be selected than an item with a lower weight.
 
@@ -52,7 +52,7 @@ Example:
 }
 ```
 
-## `world_options`
+### `world_options`
 
 TODO
 
@@ -66,7 +66,7 @@ Example:
 ]
 ```
 
-## `hooks`
+### `hooks`
 
 There are occasions where some extra code specific to this game may need to be inserted into the APWorld; for instance, workarounds for restrictive starts.  Hooks provide a way to accomplish this.  Note that this also gives you an unprecedented ability to break your APWorld if you aren't careful; with great power comes great responsibility.
 
@@ -92,6 +92,6 @@ Example:
 }
 ```
 
-# World Option Details
+## World Option Details
 
 TODO
